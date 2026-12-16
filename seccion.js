@@ -12,22 +12,22 @@ const secciones = {
             {
                 nombre: "Mi universidad",
                 descripcion: "Mi experiencia, mis estudios y todo sobre mi vida universitaria.",
-                imagen: "Imagenes/posts/campus.png"
+                imagen: "imagen-1/campus.png"
             },
             {
                 nombre: "Lo que aprendo",
                 descripcion: "Conocimientos, clases y cosas nuevas que descubro.",
-                imagen: "Imagenes/posts/estudiando.png"
+                imagen: "imagen-1/estudiando.png"
             },
             {
                 nombre: "Mi día a día",
                 descripcion: "Rutinas, actividades y momentos de mi vida universitaria.",
-                imagen: "Imagenes/posts/crecimiento.png"
+                imagen: "imagen-1/escribiendo.png"
             },
             {
                 nombre: "Mis recuerdos",
                 descripcion: "Experiencias y momentos especiales que quiero conservar.",
-                imagen: "Imagenes/posts/experiencias.png"
+                imagen: "Imagenes/posts/clases-compañeros.png"
             }
         ]
     },
@@ -39,17 +39,17 @@ const secciones = {
             {
                 nombre: "Mis metas",
                 descripcion: "Los objetivos que quiero alcanzar.",
-                imagen: "Imagenes/posts/crecimiento.png"
+                imagen: "Imagenes/posts/logro.png"
             },
             {
                 nombre: "Reflexiones",
                 descripcion: "Pensamientos y experiencias que me dejan enseñanzas.",
-                imagen: "Imagenes/posts/crecimiento.png"
+                imagen: "Imagenes/posts/reflexion.png"
             },
             {
                 nombre: "Hábitos y aprendizajes",
                 descripcion: "Pequeños cambios y lecciones que forman parte de mi crecimiento.",
-                imagen: "Imagenes/posts/crecimiento.png"
+                imagen: "Imagenes/posts/habito.png"
             }
         ]
     },
@@ -61,17 +61,17 @@ const secciones = {
             {
                 nombre: "Momentos especiales",
                 descripcion: "Días y acontecimientos que siempre recordaré.",
-                imagen: "Imagenes/posts/experiencias.png"
+                imagen: "Imagenes/posts/recuerdos.png"
             },
             {
                 nombre: "Nuevos lugares",
                 descripcion: "Lugares que conozco y experiencias que descubro.",
-                imagen: "Imagenes/posts/experiencias.png"
+                imagen: "Imagenes/posts/viajes.png"
             },
             {
                 nombre: "Recuerdos",
                 descripcion: "Pequeños momentos que merecen quedarse conmigo.",
-                imagen: "Imagenes/posts/experiencias.png"
+                imagen: "Imagenes/posts/pequeño-recuerdo.png"
             }
         ]
     },
@@ -83,17 +83,17 @@ const secciones = {
             {
                 nombre: "Mi historia",
                 descripcion: "Mi camino, mis experiencias y las etapas que me han formado.",
-                imagen: "Imagenes/posts/sobre-mi.png"
+                imagen: "Imagenes/posts/historia.png"
             },
             {
                 nombre: "Mis gustos",
                 descripcion: "Mis pasatiempos, intereses y cosas favoritas.",
-                imagen: "Imagenes/posts/sobre-mi.png"
+                imagen: "Imagenes/posts/gustos.png"
             },
             {
                 nombre: "Mis sueños",
                 descripcion: "Mis metas, proyectos e ideas para el futuro.",
-                imagen: "Imagenes/posts/sobre-mi.png"
+                imagen: "Imagenes/posts/sueños.png"
             }
         ]
     }

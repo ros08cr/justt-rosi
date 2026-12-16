@@ -1,0 +1,1350 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Un espacio para compartir ideas, opiniones y experiencias en la comunidad Justt Rosi.">
+
+    <title>Comunidad | Justt Rosi 🌷</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =================================
+           ENCUESTAS PÚBLICAS
+        ================================= */
+
+        .zona-encuestas {
+            margin-top: 25px;
+        }
+
+        .tarjeta-encuesta-publica {
+            padding: 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .estado-encuesta {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #eee2f4;
+            color: #815a91;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .tiempo-encuesta {
+            font-size: 13px;
+            color: #806d87;
+            margin-bottom: 15px;
+        }
+
+        .pregunta-encuesta {
+            color: #594362;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .opciones-publicas {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .opcion-publica {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #e5d5ec;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.65);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .opcion-publica:hover {
+            border-color: #bd91ce;
+            background: #faf4fc;
+        }
+
+        .opcion-publica:has(input:checked) {
+            border-color: #a77cbb;
+            background: #f4eafa;
+        }
+
+        .opcion-publica input {
+            accent-color: #a77cbb;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .boton-votar {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: #ad7cbe;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .boton-votar:hover {
+            background: #9566a7;
+        }
+
+        .boton-votar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .resultado-encuesta {
+            margin-top: 20px;
+        }
+
+        .resultado-publico {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .resultado-publico-encabezado {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            color: #594362;
+        }
+
+        .barra-resultado-publica {
+            width: 100%;
+            height: 11px;
+            background: #eadfee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .barra-resultado-publica span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #c99bd5, #a77cbb);
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        .total-votos-publico {
+            margin-top: 20px;
+            color: #806d87;
+            font-size: 14px;
+        }
+
+        .mensaje-encuesta {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            color: #765e80;
+        }
+
+        .mensaje-encuesta p {
+            margin-bottom: 0;
+        }
+
+        .error-encuesta {
+            color: #a34865;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .tarjeta-encuesta-publica {
+                padding: 17px;
+            }
+
+            .resultado-publico-encabezado {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <div class="marca">
+                <a href="index.html" class="logo-enlace">
+                    <img src="Imagenes/logo-1.png"
+                         alt="Logo Justt Rosi"
+                         class="logo">
+                </a>
+
+                <div class="nombre-marca">
+                    <h2>Justt Rosi</h2>
+                    <p>Little moments, big dreams 🌷</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="volver-inicio">
+                ← Volver al inicio
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="pagina-comunidad">
+
+        <!-- PORTADA -->
+        <section class="portada-comunidad">
+
+            <span>UN ESPACIO PARA COMPARTIR 💜</span>
+
+            <h1>¡Bienvenidos a nuestra comunidad! 🌷</h1>
+
+            <p>
+                Un pequeño rincón para conversar, compartir ideas,
+                conocer diferentes opiniones y aprender juntos.
+            </p>
+
+        </section>
+
+
+        <!-- SECCIONES -->
+        <section class="contenido-comunidad">
+
+            <div class="titulo-comunidad">
+                <h2>Este espacio también es tuyo ✨</h2>
+
+                <p>
+                    Porque cada opinión, idea y experiencia
+                    puede aportar algo especial.
+                </p>
+            </div>
+
+
+            <!-- =================================
+                 CONVERSACIONES
+            ================================== -->
+
+            <article class="tarjeta-comunidad tarjeta-conversaciones" id="conversaciones">
+
+                <div class="encabezado-conversaciones">
+
+                    <span>💬 CONVERSEMOS</span>
+
+                    <h3>Conversaciones de la comunidad</h3>
+
+                    <p>
+                        Comparte tus ideas, experiencias y pensamientos.
+                        ¡Este espacio también es tuyo! 💜
+                    </p>
+
+                </div>
+
+
+                <div class="zona-conversaciones">
+
+                    <!-- FORMULARIO -->
+                    <div class="panel-escribir">
+
+                        <h3>🤗 Comparte algo</h3>
+
+                        <p>Nos encantará conocer tu opinión.</p>
+
+                        <form id="formComunidad">
+
+                            <label for="nombreComunidad">
+                                Tu nombre o apodo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombreComunidad"
+                                maxlength="30"
+                                placeholder="Tu nombre o apodo (opcional)"
+                            >
+
+                            <div class="selector-avatares">
+
+                                <p>Elige tu avatar 🌷</p>
+
+                                <div id="opcionesAvatares">
+
+                                    <button type="button" class="avatar-opcion seleccionado" data-avatar="🌷" aria-label="Avatar flor" aria-pressed="true">🌷</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🦋" aria-label="Avatar mariposa" aria-pressed="false">🦋</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🐻" aria-label="Avatar oso" aria-pressed="false">🐻</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🐰" aria-label="Avatar conejo" aria-pressed="false">🐰</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🐱" aria-label="Avatar gato" aria-pressed="false">🐱</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🌸" aria-label="Avatar flor rosa" aria-pressed="false">🌸</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="⭐" aria-label="Avatar estrella" aria-pressed="false">⭐</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🍓" aria-label="Avatar fresa" aria-pressed="false">🍓</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="🍊" aria-label="Avatar naranja" aria-pressed="false">🍊</button>
+
+                                    <button type="button" class="avatar-opcion" data-avatar="😎" aria-label="Avatar divertido" aria-pressed="false">😎</button>
+
+                                </div>
+                            </div>
+
+
+                            <label for="mensajeComunidad">
+                                ¿Qué quieres compartir?
+                            </label>
+
+                            <textarea
+                                id="mensajeComunidad"
+                                maxlength="500"
+                                rows="5"
+                                placeholder="Escribe tu mensaje aquí..."
+                                required
+                            ></textarea>
+
+                            <div class="contador-mensaje">
+                                Máximo 500 caracteres
+                            </div>
+
+                            <button type="submit" id="botonComunidad">
+                                Compartir mensaje 🌷
+                            </button>
+
+                            <p id="estadoComunidad" role="status"></p>
+
+                        </form>
+                    </div>
+
+
+                    <!-- MENSAJES -->
+                    <div class="panel-mensajes">
+
+                        <div class="titulo-mensajes">
+
+                            <div>
+                                <h3>💜 Lo que compartimos</h3>
+                                <p>Un espacio para leernos y compartir.</p>
+                            </div>
+
+                            <span class="indicador-comunidad">
+                                En vivo
+                            </span>
+
+                        </div>
+
+                        <div id="listaConversaciones">
+                            Cargando conversaciones...
+                        </div>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- =================================
+                 ENCUESTAS
+            ================================== -->
+
+            <article class="tarjeta-comunidad" id="encuestas">
+
+                <span>🗳️ PARTICIPA</span>
+
+                <h3>Encuestas de la comunidad</h3>
+
+                <p>
+                    Tu opinión también cuenta. Participa y descubre
+                    qué piensa nuestra comunidad.
+                </p>
+
+                <div class="zona-encuestas" id="zonaEncuestas">
+
+                    <div class="mensaje-encuesta">
+                        <p>🌷 Cargando encuesta...</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================
+                 SUGERENCIAS
+            ================================== -->
+
+            <article class="tarjeta-comunidad" id="sugerencias">
+
+                <span>💌 TU OPINIÓN CUENTA</span>
+
+                <h3>¿Qué te gustaría encontrar en Justt Rosi?</h3>
+
+                <p>
+                    Comparte tus ideas y ayúdame a crear contenido
+                    que disfrutemos juntos.
+                </p>
+
+                <div class="formulario-sugerencias">
+
+                    <h4>💌 Envíame tus ideas</h4>
+
+                    <p>
+                        ¿Qué temas te gustaría encontrar en Justt Rosi?
+                    </p>
+
+                    <form id="formSugerencias">
+
+                        <label for="nombreSugerencia">
+                            Tu nombre o apodo (opcional)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreSugerencia"
+                            maxlength="30"
+                            placeholder="Escribe tu nombre o apodo"
+                        >
+
+                        <label for="textoSugerencia">
+                            Tu sugerencia
+                        </label>
+
+                        <textarea
+                            id="textoSugerencia"
+                            maxlength="500"
+                            rows="4"
+                            placeholder="Me gustaría encontrar..."
+                            required
+                        ></textarea>
+
+                        <small>Máximo 500 caracteres.</small>
+
+                        <button type="submit" id="botonSugerencia">
+                            Enviar sugerencia 💜
+                        </button>
+
+                        <p id="estadoSugerencia" role="status"></p>
+
+                    </form>
+                </div>
+
+            </article>
+
+        </section>
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+
+        <h3>Justt Rosi 🌷</h3>
+
+        <p>Crecer, aprender y compartir. Un día a la vez.</p>
+
+        <p>© 2026 Justt Rosi. Todos los derechos reservados.</p>
+
+    </footer>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script type="module">
+
+        import { supabase } from './supabase.js';
+
+
+        // =====================================
+        // ELEMENTOS DE CONVERSACIONES
+        // =====================================
+
+        const formulario = document.getElementById('formComunidad');
+        const nombre = document.getElementById('nombreComunidad');
+        const mensaje = document.getElementById('mensajeComunidad');
+        const estado = document.getElementById('estadoComunidad');
+        const boton = document.getElementById('botonComunidad');
+        const lista = document.getElementById('listaConversaciones');
+
+        const opcionesAvatares =
+            document.querySelectorAll('.avatar-opcion');
+
+
+        // =====================================
+        // AVATAR SELECCIONADO
+        // =====================================
+
+        let avatarSeleccionado = '🌷';
+
+        opcionesAvatares.forEach(opcion => {
+
+            opcion.addEventListener('click', () => {
+
+                opcionesAvatares.forEach(botonAvatar => {
+                    botonAvatar.classList.remove('seleccionado');
+                    botonAvatar.setAttribute('aria-pressed', 'false');
+                });
+
+                opcion.classList.add('seleccionado');
+                opcion.setAttribute('aria-pressed', 'true');
+
+                avatarSeleccionado = opcion.dataset.avatar;
+
+            });
+
+        });
+
+
+        // =====================================
+        // FORMATEAR FECHA
+        // =====================================
+
+        function formatearFechaHora(fecha) {
+
+            return new Date(fecha).toLocaleString('es-PE', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+
+        }
+
+
+        // =====================================
+        // CARGAR CONVERSACIONES
+        // =====================================
+
+        async function cargarMensajes() {
+
+            const { data, error } = await supabase
+                .from('comunidad_mensajes')
+                .select('id, nombre, avatar, mensaje, created_at')
+                .eq('aprobado', true)
+                .order('created_at', { ascending: false });
+
+
+            if (error) {
+
+                lista.textContent =
+                    'No se pudieron cargar las conversaciones.';
+
+                console.error(error);
+                return;
+
+            }
+
+
+            lista.innerHTML = '';
+
+
+            if (!data || data.length === 0) {
+
+                const sinMensajes = document.createElement('div');
+                sinMensajes.className = 'sin-conversaciones';
+
+                const icono = document.createElement('span');
+                icono.textContent = '🌷';
+
+                const titulo = document.createElement('h4');
+                titulo.textContent =
+                    '¡Sé la primera persona en compartir!';
+
+                const descripcion = document.createElement('p');
+                descripcion.textContent =
+                    'Todavía no hay conversaciones.';
+
+                sinMensajes.append(icono, titulo, descripcion);
+                lista.appendChild(sinMensajes);
+
+                return;
+
+            }
+
+
+            data.forEach(publicacion => {
+
+                const tarjeta = document.createElement('article');
+                tarjeta.className = 'mensaje-comunidad';
+
+                const encabezado = document.createElement('div');
+                encabezado.className = 'mensaje-encabezado';
+
+                const avatar = document.createElement('span');
+                avatar.className = 'avatar-mensaje';
+                avatar.textContent = publicacion.avatar || '🌷';
+
+                const autor = document.createElement('strong');
+                autor.textContent = publicacion.nombre || 'Anónimo';
+
+                const fecha = document.createElement('small');
+                fecha.textContent =
+                    formatearFechaHora(publicacion.created_at);
+
+                const texto = document.createElement('p');
+                texto.className = 'mensaje-texto';
+                texto.textContent = publicacion.mensaje;
+
+                encabezado.append(avatar, autor, fecha);
+                tarjeta.append(encabezado, texto);
+
+                lista.appendChild(tarjeta);
+
+            });
+
+        }
+
+
+        // =====================================
+        // PUBLICAR CONVERSACIÓN
+        // =====================================
+
+        formulario.addEventListener('submit', async (evento) => {
+
+            evento.preventDefault();
+
+            const nombreFinal =
+                nombre.value.trim() || 'Anónimo';
+
+            const mensajeFinal =
+                mensaje.value.trim();
+
+            if (!mensajeFinal) {
+                estado.textContent =
+                    'Escribe un mensaje antes de compartirlo.';
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = 'Publicando...';
+            estado.textContent = '';
+
+            try {
+
+                const { error } = await supabase
+                    .from('comunidad_mensajes')
+                    .insert([{
+                        nombre: nombreFinal,
+                        avatar: avatarSeleccionado,
+                        mensaje: mensajeFinal,
+                        aprobado: true
+                    }]);
+
+                if (error) throw error;
+
+                formulario.reset();
+
+                avatarSeleccionado = '🌷';
+
+                opcionesAvatares.forEach(opcion => {
+
+                    const seleccionado =
+                        opcion.dataset.avatar === '🌷';
+
+                    opcion.classList.toggle(
+                        'seleccionado',
+                        seleccionado
+                    );
+
+                    opcion.setAttribute(
+                        'aria-pressed',
+                        String(seleccionado)
+                    );
+
+                });
+
+                estado.textContent =
+                    '¡Tu mensaje ya está publicado! 💜';
+
+                await cargarMensajes();
+
+            } catch (error) {
+
+                console.error(error);
+
+                estado.textContent =
+                    'No se pudo publicar tu mensaje. Inténtalo nuevamente.';
+
+            } finally {
+
+                boton.disabled = false;
+                boton.textContent = 'Compartir mensaje 🌷';
+
+            }
+
+        });
+
+
+        // =====================================
+        // ENVIAR SUGERENCIAS
+        // =====================================
+
+        const formularioSugerencias =
+            document.getElementById('formSugerencias');
+
+        const botonSugerencia =
+            document.getElementById('botonSugerencia');
+
+        const estadoSugerencia =
+            document.getElementById('estadoSugerencia');
+
+
+        formularioSugerencias.addEventListener('submit', async (evento) => {
+
+            evento.preventDefault();
+
+            const nombreSugerencia =
+                document.getElementById('nombreSugerencia')
+                    .value.trim() || 'Anónimo';
+
+            const textoSugerencia =
+                document.getElementById('textoSugerencia')
+                    .value.trim();
+
+
+            if (!textoSugerencia) {
+
+                estadoSugerencia.textContent =
+                    'Escribe tu sugerencia antes de enviarla.';
+
+                return;
+
+            }
+
+
+            botonSugerencia.disabled = true;
+            botonSugerencia.textContent = 'Enviando...';
+            estadoSugerencia.textContent = '';
+
+
+            try {
+
+                const { error } = await supabase
+                    .from('comunidad_sugerencias')
+                    .insert([{
+                        nombre: nombreSugerencia,
+                        sugerencia: textoSugerencia
+                    }]);
+
+                if (error) throw error;
+
+                formularioSugerencias.reset();
+
+                estadoSugerencia.textContent =
+                    '¡Gracias por compartir tu idea! 💜';
+
+            } catch (error) {
+
+                console.error(error);
+
+                estadoSugerencia.textContent =
+                    'No se pudo enviar tu sugerencia. Inténtalo nuevamente.';
+
+            } finally {
+
+                botonSugerencia.disabled = false;
+                botonSugerencia.textContent = 'Enviar sugerencia 💜';
+
+            }
+
+        });
+
+
+        // =====================================
+        // ENCUESTAS PÚBLICAS
+        // =====================================
+
+        const zonaEncuestas =
+            document.getElementById('zonaEncuestas');
+
+        let temporizadorEncuesta = null;
+        let cargandoEncuesta = false;
+
+
+        // =====================================
+        // IDENTIFICADOR DEL VISITANTE
+        // =====================================
+
+        function obtenerTokenVisitante(encuestaId) {
+
+            const clave = 'justt_rosi_voto_' + encuestaId;
+
+            let token = localStorage.getItem(clave);
+
+            if (!token) {
+
+                if (!crypto.randomUUID) {
+                    throw new Error(
+                        'Este navegador no permite generar un identificador seguro.'
+                    );
+                }
+
+                token = crypto.randomUUID();
+
+                localStorage.setItem(clave, token);
+
+            }
+
+            return token;
+
+        }
+
+
+        // =====================================
+        // DETENER TEMPORIZADOR
+        // =====================================
+
+        function detenerTemporizadorEncuesta() {
+
+            if (temporizadorEncuesta !== null) {
+
+                clearInterval(temporizadorEncuesta);
+                temporizadorEncuesta = null;
+
+            }
+
+        }
+
+
+        // =====================================
+        // MOSTRAR MENSAJE DE ENCUESTA
+        // =====================================
+
+        function mostrarMensajeEncuesta(texto) {
+
+            detenerTemporizadorEncuesta();
+
+            zonaEncuestas.innerHTML = '';
+
+            const contenedor = document.createElement('div');
+            contenedor.className = 'mensaje-encuesta';
+
+            const parrafo = document.createElement('p');
+            parrafo.textContent = texto;
+
+            contenedor.appendChild(parrafo);
+            zonaEncuestas.appendChild(contenedor);
+
+        }
+
+
+        // =====================================
+        // CARGAR ENCUESTA ACTIVA
+        // =====================================
+
+        async function cargarEncuesta() {
+
+            if (cargandoEncuesta) return;
+
+            cargandoEncuesta = true;
+
+            detenerTemporizadorEncuesta();
+
+            mostrarMensajeEncuesta('🌷 Cargando encuesta...');
+
+            try {
+
+                const { data: encuesta, error } = await supabase
+                    .from('encuestas')
+                    .select('id, pregunta, publicada_en, finaliza_en')
+                    .eq('publicada', true)
+                    .gt('finaliza_en', new Date().toISOString())
+                    .order('publicada_en', { ascending: false })
+                    .limit(1)
+                    .maybeSingle();
+
+
+                if (error) throw error;
+
+
+                if (!encuesta) {
+
+                    mostrarMensajeEncuesta(
+                        '🌷 Por ahora no tenemos encuestas activas. ¡Vuelve pronto!'
+                    );
+
+                    return;
+
+                }
+
+
+                const { data: opciones, error: errorOpciones } =
+                    await supabase
+                        .from('encuesta_opciones')
+                        .select('id, texto, orden')
+                        .eq('encuesta_id', encuesta.id)
+                        .order('orden', { ascending: true });
+
+
+                if (errorOpciones) throw errorOpciones;
+
+
+                if (!opciones || opciones.length < 2) {
+
+                    mostrarMensajeEncuesta(
+                        'Esta encuesta todavía no está disponible.'
+                    );
+
+                    return;
+
+                }
+
+
+                const claveVoto =
+                    'justt_rosi_voto_' + encuesta.id + '_registrado';
+
+                const yaVoto =
+                    localStorage.getItem(claveVoto) === 'true';
+
+
+                if (yaVoto) {
+
+                    await mostrarResultadosEncuesta(encuesta);
+
+                } else {
+
+                    mostrarFormularioEncuesta(encuesta, opciones);
+
+                }
+
+            } catch (error) {
+
+                console.error('Error al cargar encuesta:', error);
+
+                mostrarMensajeEncuesta(
+                    'No se pudo cargar la encuesta. Inténtalo más tarde.'
+                );
+
+            } finally {
+
+                cargandoEncuesta = false;
+
+            }
+
+        }
+
+
+        // =====================================
+        // MOSTRAR FORMULARIO DE VOTACIÓN
+        // =====================================
+
+        function mostrarFormularioEncuesta(encuesta, opciones) {
+
+            detenerTemporizadorEncuesta();
+
+            zonaEncuestas.innerHTML = '';
+
+            const tarjeta = document.createElement('div');
+            tarjeta.className = 'tarjeta-encuesta-publica';
+
+            const estadoEncuesta = document.createElement('span');
+            estadoEncuesta.className = 'estado-encuesta';
+            estadoEncuesta.textContent = '🟢 ENCUESTA ACTIVA';
+
+            const tiempo = document.createElement('p');
+            tiempo.className = 'tiempo-encuesta';
+
+
+            // =================================
+            // TIEMPO RESTANTE
+            // =================================
+
+            function actualizarTiempo() {
+
+                const diferencia =
+                    new Date(encuesta.finaliza_en).getTime() - Date.now();
+
+                if (diferencia <= 0) {
+
+                    tiempo.textContent = 'Encuesta finalizada';
+
+                    detenerTemporizadorEncuesta();
+
+                    cargarEncuesta();
+
+                    return;
+
+                }
+
+                const horas = Math.floor(diferencia / 3600000);
+
+                const minutos = Math.floor(
+                    (diferencia % 3600000) / 60000
+                );
+
+                tiempo.textContent =
+                    `⏳ Finaliza en ${horas} h ${minutos} min`;
+
+            }
+
+
+            actualizarTiempo();
+
+
+            const pregunta = document.createElement('h3');
+            pregunta.className = 'pregunta-encuesta';
+            pregunta.textContent = encuesta.pregunta;
+
+            const formularioVoto = document.createElement('form');
+
+            const contenedorOpciones = document.createElement('div');
+            contenedorOpciones.className = 'opciones-publicas';
+
+            const mensajeError = document.createElement('p');
+            mensajeError.className = 'error-encuesta';
+            mensajeError.setAttribute('role', 'status');
+
+
+            // =================================
+            // CREAR OPCIONES
+            // =================================
+
+            opciones.forEach(opcion => {
+
+                const etiqueta = document.createElement('label');
+                etiqueta.className = 'opcion-publica';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'respuestaEncuesta';
+                radio.value = opcion.id;
+                radio.required = true;
+
+                const texto = document.createElement('span');
+                texto.textContent = opcion.texto;
+
+                etiqueta.append(radio, texto);
+                contenedorOpciones.appendChild(etiqueta);
+
+            });
+
+
+            const botonVotar = document.createElement('button');
+            botonVotar.type = 'submit';
+            botonVotar.className = 'boton-votar';
+            botonVotar.textContent = 'Enviar mi voto 💜';
+
+
+            formularioVoto.append(
+                contenedorOpciones,
+                mensajeError,
+                botonVotar
+            );
+
+
+            // =================================
+            // REGISTRAR VOTO
+            // =================================
+
+            formularioVoto.addEventListener('submit', async (evento) => {
+
+                evento.preventDefault();
+
+                const seleccion =
+                    formularioVoto.querySelector(
+                        'input[name="respuestaEncuesta"]:checked'
+                    );
+
+
+                if (!seleccion) {
+
+                    mensajeError.textContent =
+                        'Selecciona una opción antes de votar.';
+
+                    return;
+
+                }
+
+
+                botonVotar.disabled = true;
+                botonVotar.textContent = 'Registrando voto...';
+                mensajeError.textContent = '';
+
+
+                try {
+
+                    const token = obtenerTokenVisitante(encuesta.id);
+
+                    const { data, error } = await supabase.rpc(
+                        'registrar_voto_encuesta',
+                        {
+                            p_encuesta_id: encuesta.id,
+                            p_opcion_id: seleccion.value,
+                            p_votante_token: token
+                        }
+                    );
+
+
+                    if (error) throw error;
+
+
+                    if (data === true) {
+
+                        localStorage.setItem(
+                            'justt_rosi_voto_' + encuesta.id + '_registrado',
+                            'true'
+                        );
+
+                        await mostrarResultadosEncuesta(encuesta);
+
+                    } else if (data === false) {
+
+                        // El servidor no registró un voto nuevo.
+                        // Se consulta el estado de la encuesta.
+
+                        const { data: encuestaActiva, error: errorActiva } =
+                            await supabase
+                                .from('encuestas')
+                                .select('id')
+                                .eq('id', encuesta.id)
+                                .eq('publicada', true)
+                                .gt('finaliza_en', new Date().toISOString())
+                                .maybeSingle();
+
+                        if (errorActiva) throw errorActiva;
+
+                        if (!encuestaActiva) {
+
+                            await cargarEncuesta();
+
+                        } else {
+
+                            // El token ya tiene un voto registrado.
+                            localStorage.setItem(
+                                'justt_rosi_voto_' + encuesta.id + '_registrado',
+                                'true'
+                            );
+
+                            await mostrarResultadosEncuesta(encuesta);
+
+                        }
+
+                    } else {
+
+                        throw new Error(
+                            'La respuesta del servidor no es válida.'
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.error('Error al votar:', error);
+
+                    mensajeError.textContent =
+                        'No se pudo registrar tu voto. Inténtalo nuevamente.';
+
+                    botonVotar.disabled = false;
+                    botonVotar.textContent = 'Enviar mi voto 💜';
+
+                }
+
+            });
+
+
+            tarjeta.append(
+                estadoEncuesta,
+                tiempo,
+                pregunta,
+                formularioVoto
+            );
+
+            zonaEncuestas.appendChild(tarjeta);
+
+
+            // Actualizar el tiempo restante cada minuto.
+            temporizadorEncuesta = setInterval(() => {
+
+                actualizarTiempo();
+
+            }, 60000);
+
+        }
+
+
+        // =====================================
+        // MOSTRAR RESULTADOS
+        // =====================================
+
+        async function mostrarResultadosEncuesta(encuesta) {
+
+            detenerTemporizadorEncuesta();
+
+            zonaEncuestas.innerHTML = '';
+
+            const tarjeta = document.createElement('div');
+            tarjeta.className = 'tarjeta-encuesta-publica';
+
+            const estadoEncuesta = document.createElement('span');
+            estadoEncuesta.className = 'estado-encuesta';
+            estadoEncuesta.textContent = '📊 RESULTADOS DE LA COMUNIDAD';
+
+            const pregunta = document.createElement('h3');
+            pregunta.className = 'pregunta-encuesta';
+            pregunta.textContent = encuesta.pregunta;
+
+            const contenedorResultados =
+                document.createElement('div');
+
+            contenedorResultados.className =
+                'resultado-encuesta';
+
+            const cargando = document.createElement('p');
+            cargando.textContent = 'Calculando resultados...';
+
+            contenedorResultados.appendChild(cargando);
+
+            tarjeta.append(
+                estadoEncuesta,
+                pregunta,
+                contenedorResultados
+            );
+
+            zonaEncuestas.appendChild(tarjeta);
+
+
+            try {
+
+                const { data, error } = await supabase.rpc(
+                    'obtener_resultados_encuesta',
+                    {
+                        p_encuesta_id: encuesta.id
+                    }
+                );
+
+
+                if (error) throw error;
+
+
+                if (!data || data.length === 0) {
+
+                    mostrarMensajeEncuesta(
+                        'La encuesta ha finalizado y ya no está disponible.'
+                    );
+
+                    return;
+
+                }
+
+
+                contenedorResultados.innerHTML = '';
+
+                let totalVotos = 0;
+
+                data.forEach(resultado => {
+
+                    totalVotos += Number(resultado.votos);
+
+                });
+
+
+                data.forEach(resultado => {
+
+                    const fila = document.createElement('div');
+                    fila.className = 'resultado-publico';
+
+                    const encabezado =
+                        document.createElement('div');
+
+                    encabezado.className =
+                        'resultado-publico-encabezado';
+
+                    const nombreOpcion =
+                        document.createElement('strong');
+
+                    nombreOpcion.textContent = resultado.opcion;
+
+                    const porcentaje =
+                        document.createElement('strong');
+
+                    porcentaje.textContent =
+                        Number(resultado.porcentaje).toFixed(2) + '%';
+
+
+                    const barra =
+                        document.createElement('div');
+
+                    barra.className = 'barra-resultado-publica';
+
+                    const progreso =
+                        document.createElement('span');
+
+                    const valor =
+                        Math.max(
+                            0,
+                            Math.min(100, Number(resultado.porcentaje))
+                        );
+
+                    progreso.style.width = valor + '%';
+
+                    barra.appendChild(progreso);
+
+                    encabezado.append(
+                        nombreOpcion,
+                        porcentaje
+                    );
+
+                    fila.append(encabezado, barra);
+
+                    contenedorResultados.appendChild(fila);
+
+                });
+
+
+                const total = document.createElement('p');
+                total.className = 'total-votos-publico';
+
+                total.textContent =
+                    `💜 Total de respuestas: ${totalVotos}`;
+
+                contenedorResultados.appendChild(total);
+
+
+            } catch (error) {
+
+                console.error('Error al obtener resultados:', error);
+
+                mostrarMensajeEncuesta(
+                    'No se pudieron cargar los resultados. Inténtalo más tarde.'
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // INICIAR
+        // =====================================
+
+        cargarMensajes();
+        cargarEncuesta();
+
+    </script>
+
+</body>
+</html>
+```

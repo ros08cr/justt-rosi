@@ -1,5 +1,108 @@
-
 import { supabase } from '../supabase.js';
+
+// =====================================
+// SANITIZAR HTML
+// =====================================
+
+function sanitizarHTML(html) {
+
+    const documento = new DOMParser().parseFromString(
+        `<div>${html || ''}</div>`,
+        'text/html'
+    );
+
+    const permitidas = [
+        'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE',
+        'P', 'DIV', 'BR', 'UL', 'OL', 'LI',
+        'SPAN', 'A', 'H2', 'H3', 'BLOCKQUOTE', 'FONT'
+    ];
+
+    function limpiar(nodo) {
+
+        const fragmento = document.createDocumentFragment();
+
+        nodo.childNodes.forEach(hijo => {
+
+            if (hijo.nodeType === Node.TEXT_NODE) {
+                fragmento.appendChild(
+                    document.createTextNode(hijo.textContent)
+                );
+                return;
+            }
+
+            if (hijo.nodeType !== Node.ELEMENT_NODE) return;
+
+            const etiqueta = hijo.tagName;
+
+            if (!permitidas.includes(etiqueta)) {
+                fragmento.appendChild(limpiar(hijo));
+                return;
+            }
+
+            const nuevo = document.createElement(etiqueta.toLowerCase());
+
+            if (etiqueta === 'A') {
+
+                const href = hijo.getAttribute('href') || '';
+
+                if (/^(https?:|mailto:)/i.test(href)) {
+                    nuevo.setAttribute('href', href);
+                    nuevo.setAttribute('target', '_blank');
+                    nuevo.setAttribute('rel', 'noopener noreferrer');
+                }
+            }
+
+            if (etiqueta === 'FONT') {
+
+                const color = hijo.getAttribute('color') || '';
+
+                if (/^#[0-9a-f]{3,8}$/i.test(color)) {
+                    nuevo.style.color = color;
+                }
+            }
+
+            const estilo = hijo.getAttribute('style') || '';
+
+            const color = estilo.match(
+                /(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|[a-z]+|rgb\([0-9,\s]+\))\s*;?/i
+            );
+
+            const tamano = estilo.match(
+                /(?:^|;)\s*font-size\s*:\s*(\d{1,2})px\s*;?/i
+            );
+
+            const alineacion = estilo.match(
+                /(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*;?/i
+            );
+
+            if (color) nuevo.style.color = color[1];
+
+            if (tamano) {
+                const valor = Number(tamano[1]);
+
+                if (valor >= 10 && valor <= 48) {
+                    nuevo.style.fontSize = valor + 'px';
+                }
+            }
+
+            if (alineacion) {
+                nuevo.style.textAlign = alineacion[1];
+            }
+
+            nuevo.appendChild(limpiar(hijo));
+            fragmento.appendChild(nuevo);
+
+        });
+
+        return fragmento;
+    }
+
+    const resultado = document.createElement('div');
+    resultado.appendChild(limpiar(documento.body.firstElementChild));
+
+    return resultado.innerHTML;
+}
+
 
 // =====================================
 // FORMATEAR FECHA Y HORA
@@ -42,8 +145,6 @@ async function cargarDestacadas() {
 
     if (!contenedorDestacadas) return;
 
-    console.time('Consulta destacados');
-
     const { data, error } = await supabase
         .from('publicaciones')
         .select('id, titulo, contenido, imagen_url, created_at, seccion, categoria')
@@ -51,14 +152,10 @@ async function cargarDestacadas() {
         .eq('destacada', true)
         .order('created_at', { ascending: false });
 
-    console.timeEnd('Consulta destacados');
-
     if (error) {
         console.error('Error al cargar destacadas:', error);
         return;
     }
-
-    console.log('Destacados recibidos:', data);
 
     contenedorDestacadas.innerHTML = '';
 
@@ -118,11 +215,9 @@ async function cargarRecientes() {
     }
 
     data.forEach(publicacion => {
-
         contenedorRecientes.appendChild(
             crearTarjeta(publicacion)
         );
-
     });
 }
 
@@ -144,9 +239,7 @@ async function cargarCategorias() {
         .order('created_at', { ascending: false });
 
     if (error) {
-
         console.error('Error al cargar categorías:', error);
-
         return;
     }
 
@@ -227,14 +320,17 @@ function crearTarjeta(publicacion) {
 
     fecha.classList.add('fecha-publicacion');
 
-    // Contenido
-    const contenido = document.createElement('p');
+    // Contenido con formato
+    const contenido = document.createElement('div');
 
-    const texto = publicacion.contenido || '';
+    contenido.classList.add(
+        'resumen-contenido',
+        'contenido-publicacion'
+    );
 
-    contenido.textContent = texto.length > 160
-        ? texto.substring(0, 160) + '...'
-        : texto;
+    contenido.innerHTML = sanitizarHTML(
+        publicacion.contenido || ''
+    );
 
     // Botón
     const botonLeer = document.createElement('a');
@@ -291,12 +387,9 @@ function normalizar(texto) {
 
 
 // =====================================
-// INICIAR CARGAS INDEPENDIENTES
+// INICIAR CARGAS
 // =====================================
 
-// Los destacados comienzan a cargarse inmediatamente.
 cargarDestacadas();
-
-// Las recientes y categorías no bloquean los destacados.
 cargarRecientes();
 cargarCategorias();

@@ -1,14 +1,118 @@
-
 import { supabase } from './supabase.js';
 
 // =====================================
-// OBTENER ID DE LA PUBLICACIÓN
+// OBTENER ID
 // =====================================
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
 
 const contenedor = document.getElementById('detallePublicacion');
+
+
+// =====================================
+// SANITIZAR HTML
+// =====================================
+
+function sanitizarHTML(html) {
+
+    const documento = new DOMParser().parseFromString(
+        `<div>${html || ''}</div>`,
+        'text/html'
+    );
+
+    const permitidas = [
+        'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE',
+        'P', 'DIV', 'BR', 'UL', 'OL', 'LI',
+        'SPAN', 'A', 'H2', 'H3', 'BLOCKQUOTE', 'FONT'
+    ];
+
+    function limpiar(nodo) {
+
+        const fragmento = document.createDocumentFragment();
+
+        nodo.childNodes.forEach(hijo => {
+
+            if (hijo.nodeType === Node.TEXT_NODE) {
+                fragmento.appendChild(
+                    document.createTextNode(hijo.textContent)
+                );
+                return;
+            }
+
+            if (hijo.nodeType !== Node.ELEMENT_NODE) return;
+
+            const etiqueta = hijo.tagName;
+
+            if (!permitidas.includes(etiqueta)) {
+                fragmento.appendChild(limpiar(hijo));
+                return;
+            }
+
+            const nuevo = document.createElement(etiqueta.toLowerCase());
+
+            if (etiqueta === 'A') {
+
+                const href = hijo.getAttribute('href') || '';
+
+                if (/^(https?:|mailto:)/i.test(href)) {
+                    nuevo.setAttribute('href', href);
+                    nuevo.setAttribute('target', '_blank');
+                    nuevo.setAttribute('rel', 'noopener noreferrer');
+                }
+            }
+
+            if (etiqueta === 'FONT') {
+
+                const color = hijo.getAttribute('color') || '';
+
+                if (/^#[0-9a-f]{3,8}$/i.test(color)) {
+                    nuevo.style.color = color;
+                }
+            }
+
+            const estilo = hijo.getAttribute('style') || '';
+
+            const color = estilo.match(
+                /(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|[a-z]+|rgb\([0-9,\s]+\))\s*;?/i
+            );
+
+            const tamano = estilo.match(
+                /(?:^|;)\s*font-size\s*:\s*(\d{1,2})px\s*;?/i
+            );
+
+            const alineacion = estilo.match(
+                /(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*;?/i
+            );
+
+            if (color) nuevo.style.color = color[1];
+
+            if (tamano) {
+                const valor = Number(tamano[1]);
+
+                if (valor >= 10 && valor <= 48) {
+                    nuevo.style.fontSize = valor + 'px';
+                }
+            }
+
+            if (alineacion) {
+                nuevo.style.textAlign = alineacion[1];
+            }
+
+            nuevo.appendChild(limpiar(hijo));
+            fragmento.appendChild(nuevo);
+
+        });
+
+        return fragmento;
+    }
+
+    const resultado = document.createElement('div');
+    resultado.appendChild(limpiar(documento.body.firstElementChild));
+
+    return resultado.innerHTML;
+}
+
 
 // =====================================
 // FORMATEAR FECHA Y HORA
@@ -30,8 +134,9 @@ function formatearFechaHora(fecha) {
 
 }
 
+
 // =====================================
-// CARGAR PUBLICACIÓN COMPLETA
+// CARGAR PUBLICACIÓN
 // =====================================
 
 async function cargarPublicacion() {
@@ -58,41 +163,30 @@ async function cargarPublicacion() {
 
     contenedor.innerHTML = '';
 
-    // =====================================
-    // SECCIÓN Y CATEGORÍA
-    // =====================================
-
+    // Sección y categoría
     const seccion = document.createElement('p');
+
     seccion.classList.add('detalle-seccion');
-    seccion.textContent = data.seccion + ' · ' + data.categoria;
 
-    // =====================================
-    // TÍTULO
-    // =====================================
+    seccion.textContent =
+        data.seccion + ' · ' + data.categoria;
 
+    // Título
     const titulo = document.createElement('h1');
+
     titulo.textContent = data.titulo;
 
-    // =====================================
-    // FECHA Y HORA
-    // =====================================
-
+    // Fecha y hora
     const fecha = document.createElement('small');
 
-        console.log("Fecha original:", data.created_at);
-    console.log("Fecha formateada:", formatearFechaHora(data.created_at));
-
     fecha.textContent =
-    '📅 ' + formatearFechaHora(data.created_at);
+        '📅 ' + formatearFechaHora(data.created_at);
 
     fecha.classList.add('fecha-publicacion');
 
     contenedor.append(seccion, titulo, fecha);
 
-    // =====================================
-    // IMAGEN
-    // =====================================
-
+    // Imagen
     if (data.imagen_url) {
 
         const imagen = document.createElement('img');
@@ -104,33 +198,27 @@ async function cargarPublicacion() {
         contenedor.appendChild(imagen);
     }
 
-    // =====================================
-    // CONTENIDO
-    // =====================================
-
+    // Contenido con formato
     const contenido = document.createElement('div');
+
     contenido.classList.add('texto-detalle');
-    contenido.textContent = data.contenido;
+
+    contenido.innerHTML = sanitizarHTML(data.contenido || '');
 
     contenedor.appendChild(contenido);
 
-    // =====================================
-    // VOLVER A LA CATEGORÍA
-    // =====================================
-
+    // Volver a categoría
     const volverCategoria = document.createElement('a');
 
-    volverCategoria.textContent = '← Volver a ' + data.categoria;
+    volverCategoria.textContent =
+        '← Volver a ' + data.categoria;
 
     volverCategoria.href =
         `categoria.html?seccion=${encodeURIComponent(data.seccion)}&categoria=${encodeURIComponent(data.categoria)}`;
 
     volverCategoria.classList.add('volver-inicio');
 
-    // =====================================
-    // NAVEGACIÓN ENTRE PUBLICACIONES
-    // =====================================
-
+    // Navegación entre publicaciones
     const { data: publicaciones, error: errorLista } = await supabase
         .from('publicaciones')
         .select('id, titulo, created_at')
@@ -144,6 +232,7 @@ async function cargarPublicacion() {
     }
 
     const navegacion = document.createElement('div');
+
     navegacion.classList.add('navegacion-articulos');
 
     if (!errorLista && publicaciones) {
@@ -157,10 +246,12 @@ async function cargarPublicacion() {
 
             const anterior = document.createElement('a');
 
-            anterior.textContent = '← ' + publicaciones[indice + 1].titulo;
+            anterior.textContent =
+                '← ' + publicaciones[indice + 1].titulo;
 
             anterior.href =
-                'publicacion.html?id=' + encodeURIComponent(publicaciones[indice + 1].id);
+                'publicacion.html?id=' +
+                encodeURIComponent(publicaciones[indice + 1].id);
 
             navegacion.appendChild(anterior);
         }
@@ -170,10 +261,12 @@ async function cargarPublicacion() {
 
             const siguiente = document.createElement('a');
 
-            siguiente.textContent = publicaciones[indice - 1].titulo + ' →';
+            siguiente.textContent =
+                publicaciones[indice - 1].titulo + ' →';
 
             siguiente.href =
-                'publicacion.html?id=' + encodeURIComponent(publicaciones[indice - 1].id);
+                'publicacion.html?id=' +
+                encodeURIComponent(publicaciones[indice - 1].id);
 
             navegacion.appendChild(siguiente);
         }
@@ -182,6 +275,7 @@ async function cargarPublicacion() {
     contenedor.appendChild(navegacion);
     contenedor.appendChild(volverCategoria);
 }
+
 
 // =====================================
 // MENSAJE DE ERROR
@@ -192,10 +286,12 @@ function mostrarMensaje(texto) {
     contenedor.innerHTML = '';
 
     const mensaje = document.createElement('p');
+
     mensaje.textContent = texto;
 
     contenedor.appendChild(mensaje);
 }
+
 
 // =====================================
 // INICIAR

@@ -142,16 +142,51 @@
                             required
                         >
 
-                        <label for="contenido">Contenido</label>
+                        <label>Contenido de la publicación</label>
 
-                        <textarea
-                            id="contenido"
-                            rows="7"
-                            placeholder="Escribe tu publicación..."
-                            required
-                        ></textarea>
+<div class="editor-herramientas">
 
-                        <label for="imagen">URL de la imagen (opcional)</label>
+    <button type="button" data-comando="bold" title="Negrita"><b>B</b></button>
+    <button type="button" data-comando="italic" title="Cursiva"><i>I</i></button>
+    <button type="button" data-comando="underline" title="Subrayado"><u>U</u></button>
+    <button type="button" data-comando="strikeThrough" title="Tachado"><s>S</s></button>
+
+    <span class="editor-separador"></span>
+
+    <label for="colorTexto" class="editor-color">
+        🎨
+        <input type="color" id="colorTexto" value="#9b59b6" title="Color de letra">
+    </label>
+
+    <select id="tamanoTexto" title="Tamaño de letra">
+        <option value="">Tamaño</option>
+        <option value="2">Pequeño</option>
+        <option value="3">Normal</option>
+        <option value="4">Grande</option>
+        <option value="5">Muy grande</option>
+        <option value="6">Extra grande</option>
+    </select>
+
+    <span class="editor-separador"></span>
+
+    <button type="button" data-comando="insertUnorderedList" title="Lista con viñetas">• Lista</button>
+    <button type="button" data-comando="insertOrderedList" title="Lista numerada">1. Lista</button>
+    <button type="button" data-comando="justifyLeft" title="Alinear a la izquierda">☰</button>
+    <button type="button" data-comando="justifyCenter" title="Centrar">≡</button>
+    <button type="button" data-comando="justifyRight" title="Alinear a la derecha">☷</button>
+    <button type="button" id="insertarEnlace" title="Insertar enlace">🔗</button>
+    <button type="button" data-comando="removeFormat" title="Quitar formato">Tx</button>
+
+</div>
+
+<div
+    id="contenido"
+    class="editor-contenido"
+    contenteditable="true"
+    role="textbox"
+    aria-multiline="true"
+    data-placeholder="Escribe tu publicación aquí..."
+></div>
 
                         <input
                             type="url"
@@ -423,6 +458,10 @@
 
         const campoTitulo = document.getElementById('titulo');
         const campoContenido = document.getElementById('contenido');
+        const herramientasEditor = document.querySelector('.editor-herramientas');
+        const colorTexto = document.getElementById('colorTexto');
+        const tamanoTexto = document.getElementById('tamanoTexto');
+        const botonEnlace = document.getElementById('insertarEnlace');
         const campoImagen = document.getElementById('imagen');
 
         const previewSeccion = document.getElementById('previewSeccion');
@@ -568,7 +607,7 @@
             const categoria = selectorCategoria.value || 'Categoría';
 
             const titulo = campoTitulo.value.trim();
-            const contenido = campoContenido.value.trim();
+            const contenido = obtenerContenidoEditor();
             const imagen = campoImagen.value.trim();
 
             const estaPublicada = selectorEstado.value === 'true';
@@ -579,8 +618,8 @@
             previewTitulo.textContent =
                 titulo || 'El título de tu publicación aparecerá aquí';
 
-            previewContenido.textContent =
-                contenido || 'El contenido que escribas aparecerá aquí...';
+            previewContenido.innerHTML = contenido ||
+                'El contenido que escribas aparecerá aquí...';
 
             if (!estaPublicada) {
 
@@ -623,6 +662,196 @@
         selectorSeccion.addEventListener('change', actualizarVistaPrevia);
         selectorCategoria.addEventListener('change', actualizarVistaPrevia);
         selectorEstado.addEventListener('change', actualizarVistaPrevia);
+
+    
+        // =====================================
+// EDITOR DE TEXTO ENRIQUECIDO
+// =====================================
+
+function obtenerContenidoEditor() {
+    return sanitizarHTML(campoContenido.innerHTML);
+}
+
+function establecerContenidoEditor(contenido) {
+    campoContenido.innerHTML = sanitizarHTML(contenido || '');
+}
+
+// Filtrar HTML y permitir únicamente formatos seguros.
+function sanitizarHTML(html) {
+
+    const documento = new DOMParser().parseFromString(
+        `<div>${html || ''}</div>`,
+        'text/html'
+    );
+
+    const permitidas = [
+        'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE',
+        'P', 'DIV', 'BR', 'UL', 'OL', 'LI',
+        'SPAN', 'A', 'H2', 'H3', 'BLOCKQUOTE', 'FONT'
+    ];
+
+    function limpiar(nodo) {
+
+        const fragmento = document.createDocumentFragment();
+
+        nodo.childNodes.forEach(hijo => {
+
+            if (hijo.nodeType === Node.TEXT_NODE) {
+                fragmento.appendChild(
+                    document.createTextNode(hijo.textContent)
+                );
+                return;
+            }
+
+            if (hijo.nodeType !== Node.ELEMENT_NODE) return;
+
+            const etiqueta = hijo.tagName;
+
+            if (!permitidas.includes(etiqueta)) {
+                fragmento.appendChild(limpiar(hijo));
+                return;
+            }
+
+            const nuevo = document.createElement(
+                etiqueta.toLowerCase()
+            );
+
+            if (etiqueta === 'A') {
+
+                const href = hijo.getAttribute('href') || '';
+
+                if (/^(https?:|mailto:)/i.test(href)) {
+                    nuevo.setAttribute('href', href);
+                    nuevo.setAttribute('target', '_blank');
+                    nuevo.setAttribute('rel', 'noopener noreferrer');
+                }
+
+            }
+
+            if (etiqueta === 'FONT') {
+
+                const color = hijo.getAttribute('color') || '';
+
+                if (/^#[0-9a-f]{3,8}$/i.test(color)) {
+                    nuevo.style.color = color;
+                }
+
+            }
+
+            const estilo = hijo.getAttribute('style') || '';
+
+            const color = estilo.match(
+                /(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|[a-z]+|rgb\([0-9,\s]+\))\s*;?/i
+            );
+
+            const tamano = estilo.match(
+                /(?:^|;)\s*font-size\s*:\s*(\d{1,2})px\s*;?/i
+            );
+
+            const alineacion = estilo.match(
+                /(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*;?/i
+            );
+
+            if (color) nuevo.style.color = color[1];
+
+            if (tamano) {
+                const valor = Number(tamano[1]);
+
+                if (valor >= 10 && valor <= 48) {
+                    nuevo.style.fontSize = valor + 'px';
+                }
+            }
+
+            if (alineacion) {
+                nuevo.style.textAlign = alineacion[1];
+            }
+
+            nuevo.appendChild(limpiar(hijo));
+
+            fragmento.appendChild(nuevo);
+
+        });
+
+        return fragmento;
+    }
+
+    const resultado = document.createElement('div');
+    resultado.appendChild(limpiar(documento.body.firstElementChild));
+
+    return resultado.innerHTML;
+}
+
+
+// Mantener el cursor en el editor al aplicar formatos.
+herramientasEditor.addEventListener('mousedown', evento => {
+
+    if (evento.target.closest('button')) {
+        evento.preventDefault();
+    }
+
+});
+
+herramientasEditor.addEventListener('click', evento => {
+
+    const boton = evento.target.closest('[data-comando]');
+
+    if (!boton) return;
+
+    campoContenido.focus();
+
+    document.execCommand(boton.dataset.comando, false, null);
+
+    actualizarVistaPrevia();
+
+});
+
+colorTexto.addEventListener('input', () => {
+
+    campoContenido.focus();
+
+    document.execCommand('styleWithCSS', false, true);
+    document.execCommand('foreColor', false, colorTexto.value);
+
+    actualizarVistaPrevia();
+
+});
+
+tamanoTexto.addEventListener('change', () => {
+
+    if (!tamanoTexto.value) return;
+
+    campoContenido.focus();
+
+    document.execCommand('styleWithCSS', false, true);
+    document.execCommand('fontSize', false, tamanoTexto.value);
+
+    tamanoTexto.value = '';
+
+    actualizarVistaPrevia();
+
+});
+
+botonEnlace.addEventListener('click', () => {
+
+    campoContenido.focus();
+
+    const enlace = prompt('Pega la dirección del enlace (https://...)');
+
+    if (!enlace) return;
+
+    if (!/^https?:\/\//i.test(enlace)) {
+        alert('Introduce un enlace que comience con https:// o http://');
+        return;
+    }
+
+    document.execCommand('createLink', false, enlace);
+
+    actualizarVistaPrevia();
+
+});
+
+campoContenido.addEventListener('input', actualizarVistaPrevia);
+
 
         // =====================================
         // ACTUALIZAR CATEGORÍAS
@@ -693,6 +922,8 @@
         function reiniciarFormulario() {
 
             formulario.reset();
+
+            campoContenido.innerHTML = '';
 
             actualizarCategorias('');
 
@@ -766,7 +997,7 @@
                 seccion: selectorSeccion.value,
                 categoria: selectorCategoria.value,
                 titulo: campoTitulo.value.trim(),
-                contenido: campoContenido.value.trim(),
+                contenido: obtenerContenidoEditor(),
                 imagen_url: campoImagen.value.trim() || null,
 
                 publicada: selectorEstado.value === 'true',
@@ -972,7 +1203,7 @@
                     );
 
                     campoTitulo.value = publicacion.titulo;
-                    campoContenido.value = publicacion.contenido;
+                    establecerContenidoEditor(publicacion.contenido);
                     campoImagen.value = publicacion.imagen_url || '';
 
                     selectorEstado.value = String(publicacion.publicada);
